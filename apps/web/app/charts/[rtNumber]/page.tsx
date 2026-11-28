@@ -42,7 +42,7 @@ export default async function ChartPage({ params }: { params: Params }) {
 
   return (
     <>
-      <AppHeader current="charts" fullName={staff.fullName} capabilities={staff.capabilities} />
+      <AppHeader current="charts" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-4xl flex-col gap-6 px-4 py-5 sm:p-8">
         <ChartDetailView chart={chart} stages={queue.stages} />
       </main>

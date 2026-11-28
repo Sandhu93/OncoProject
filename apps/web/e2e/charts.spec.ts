@@ -367,6 +367,35 @@ test.describe('WEB-080 calendar, Saturday updates and stages', () => {
     await expect(page.getByRole('listitem', { name: 'Contouring' })).toContainText('0 open');
   });
 
+  test('a junior resident gets their own home: their corner, their links, no consultant oversight', async ({
+    context,
+    baseURL,
+    page,
+  }) => {
+    await context.clearCookies();
+    await signIn(context, baseURL!, 'resident-token');
+    await page.goto('/dashboard');
+
+    await expect(
+      page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening), Synthetic Resident/ }),
+    ).toBeVisible();
+    await expect(page.getByText('Contouring assigned to you appears here')).toBeVisible();
+
+    const totals = page.getByRole('region', { name: 'Totals' });
+
+    await expect(totals).toContainText('Waiting for you');
+    await expect(totals).toContainText('Longest wait (days)');
+    await expect(totals).toContainText('Saturday updates you owe');
+    await expect(totals).not.toContainText('Stuck');
+
+    await expect(page.getByRole('link', { name: 'Issue a new chart' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Stuck with someone else' })).toHaveCount(0);
+
+    const links = await page.getByRole('navigation', { name: 'Main' }).getByRole('link').allInnerTexts();
+
+    expect(links).toEqual(['Home', 'Charts', 'Saturday updates', 'Calendar']);
+  });
+
   test('every page is reached from the main navigation', async ({ page }) => {
     await page.goto('/dashboard');
 

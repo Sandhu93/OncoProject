@@ -9,8 +9,9 @@ import StaffService from '@/services/api/staff.service';
 
 import { queueSummary } from '@/views/charts/queue';
 import { ElsewhereList, NeedsYouList } from '@/views/charts/QueueViews';
-import { HomeTiles, PhaseBars, StuckList } from '@/views/home/HomeView';
+import { HomeTiles, PhaseBars, Shortcuts, StuckList } from '@/views/home/HomeView';
 import { chartsText, greeting, phaseCounts } from '@/views/home/phases';
+import { homeFor, shortcutsFor, tilesFor } from '@/views/home/roles';
 import AppHeader from '@/views/layout/AppHeader';
 import AutoRefresh from '@/views/layout/AutoRefresh';
 
@@ -32,11 +33,12 @@ export default async function DashboardPage() {
   const [staff, queue] = await Promise.all([StaffService.me(), ChartService.queue()]);
   const mine = queue.items.filter(item => item.needsYou);
   const others = queue.items.filter(item => !item.needsYou);
+  const home = homeFor(staff.roles);
   const stuck = others.filter(item => item.stalled).sort((a, b) => b.daysInStage - a.daysInStage);
 
   return (
     <>
-      <AppHeader current="dashboard" fullName={staff.fullName} capabilities={staff.capabilities} />
+      <AppHeader current="dashboard" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-5 sm:px-8 sm:py-7">
         <AutoRefresh />
 
@@ -47,14 +49,12 @@ export default async function DashboardPage() {
           <p role="status" className="text-muted">
             {queueSummary(mine.length, mine.filter(item => item.stalled).length, queue.stallDays)}
           </p>
+          <p className="text-sm text-muted">{home.tagline}</p>
         </div>
 
-        <HomeTiles
-          totals={queue.totals}
-          waitingForYou={mine.length}
-          urgentForYou={mine.filter(item => item.priority === 'URGENT').length}
-          stallDays={queue.stallDays}
-        />
+        <Shortcuts shortcuts={shortcutsFor(staff.roles, staff.capabilities)} />
+
+        <HomeTiles tiles={tilesFor(staff.roles, queue, mine, queue.stallDays)} />
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-6">
@@ -65,13 +65,13 @@ export default async function DashboardPage() {
               {mine.length > 0 ? (
                 <NeedsYouList items={mine} />
               ) : (
-                <p className="rounded-xl border border-line bg-surface p-5 text-muted">
-                  That is everything for now. Everything else is in good hands.
-                </p>
+                <p className="rounded-xl border border-line bg-surface p-5 text-muted">{home.allClear}</p>
               )}
             </section>
 
-            <StuckList items={stuck.slice(0, STUCK_SHOWN)} stallDays={queue.stallDays} total={stuck.length} />
+            {home.showStuck && (
+              <StuckList items={stuck.slice(0, STUCK_SHOWN)} stallDays={queue.stallDays} total={stuck.length} />
+            )}
           </div>
 
           <div className="flex flex-col gap-6">

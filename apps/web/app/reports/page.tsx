@@ -39,7 +39,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
 
   return (
     <>
-      <AppHeader current="reports" fullName={staff.fullName} capabilities={staff.capabilities} />
+      <AppHeader current="reports" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:p-8">
         <h1 className="text-2xl font-semibold">Reports</h1>
 

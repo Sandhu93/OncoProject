@@ -17,7 +17,7 @@ export default async function SaturdayPage() {
 
   return (
     <>
-      <AppHeader current="saturday" fullName={staff.fullName} capabilities={staff.capabilities} />
+      <AppHeader current="saturday" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <AutoRefresh />
 

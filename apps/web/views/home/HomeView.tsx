@@ -1,25 +1,16 @@
 import Link from 'next/link';
 
-import type { ChartQueue, QueueItem } from '@oncotrack/contracts';
+import type { QueueItem } from '@oncotrack/contracts';
 
 import { chartHref } from '@/views/charts/ChartTable';
 
 import { chartsText, type PhaseCount } from './phases';
+import type { Shortcut, TileData } from './roles';
 
 const card = 'rounded-xl border border-line bg-surface';
 
 /** One number with a plain label under it. */
-function Tile({
-  label,
-  value,
-  note,
-  strong = false,
-}: {
-  label: string;
-  value: number;
-  note: string;
-  strong?: boolean;
-}) {
+function Tile({ label, value, note, strong = false }: TileData) {
   return (
     <div className={`${card} p-4`}>
       <p className={`text-3xl font-bold leading-tight ${strong ? 'text-brand' : ''}`}>{value}</p>
@@ -29,31 +20,40 @@ function Tile({
   );
 }
 
-/** The five numbers worth a glance. Two across on a phone, three on a tablet, five on a desk. */
-export function HomeTiles({
-  totals,
-  waitingForYou,
-  urgentForYou,
-  stallDays,
-}: {
-  totals: ChartQueue['totals'];
-  waitingForYou: number;
-  urgentForYou: number;
-  stallDays: number;
-}) {
+/** The numbers worth a glance: two across on a phone, then as many as there are on a wide screen. */
+export function HomeTiles({ tiles }: { tiles: readonly TileData[] }) {
   return (
-    <section aria-label="Totals" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-      <Tile label="Open charts" value={totals.open} note="all phases" />
-      <Tile
-        label="Waiting for you"
-        value={waitingForYou}
-        note={urgentForYou > 0 ? `${urgentForYou} urgent` : 'none urgent'}
-        strong
-      />
-      <Tile label={`Stuck ${stallDays}+ days`} value={totals.stalled} note="with someone" />
-      <Tile label="In treatment" value={totals.inTreatment} note="on the machine" />
-      <Tile label="Saturday updates due" value={totals.saturdayUpdatesToCome} note="not yet in" />
+    <section
+      aria-label="Totals"
+      className={`grid grid-cols-2 gap-3 sm:gap-4 ${tiles.length >= 5 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'lg:grid-cols-4'}`}
+    >
+      {tiles.map(tile => (
+        <Tile key={tile.label} {...tile} />
+      ))}
     </section>
+  );
+}
+
+/** One main button and a few quieter links: where a person is likely to go next. */
+export function Shortcuts({ shortcuts }: { shortcuts: readonly Shortcut[] }) {
+  if (shortcuts.length === 0) return null;
+
+  return (
+    <nav aria-label="Shortcuts" className="flex flex-wrap gap-2">
+      {shortcuts.map(shortcut => (
+        <Link
+          key={shortcut.href}
+          href={shortcut.href}
+          className={
+            shortcut.primary
+              ? 'inline-flex h-11 items-center justify-center rounded-[10px] bg-brand px-5 text-[15px] font-semibold text-brand-ink hover:opacity-90'
+              : 'inline-flex h-11 items-center justify-center rounded-[10px] border border-line bg-surface px-4 text-[15px] font-semibold hover:bg-brand-soft'
+          }
+        >
+          {shortcut.label}
+        </Link>
+      ))}
+    </nav>
   );
 }
 

@@ -35,7 +35,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Sea
 
   return (
     <>
-      <AppHeader current="overview" fullName={staff.fullName} capabilities={staff.capabilities} />
+      <AppHeader current="overview" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <AutoRefresh />
 
