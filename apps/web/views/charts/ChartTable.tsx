@@ -11,7 +11,12 @@ export const chartHref = (rtNumber: string) => `/charts/${encodeURIComponent(rtN
 
 export default function ChartTable({ charts }: { charts: readonly ChartSummary[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Charts table (scrolls sideways)"
+      className="overflow-x-auto rounded-xl border border-line bg-surface px-4"
+    >
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">Charts, urgent first, then the longest wait in the current stage</caption>
         <thead>

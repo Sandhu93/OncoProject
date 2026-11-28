@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { register } from './instrumentation';
+import { onRequestError, register } from './instrumentation';
 
 describe('register', () => {
   beforeEach(() => {
@@ -28,5 +28,30 @@ describe('register', () => {
     vi.stubEnv('API_URL', 'not a url');
 
     await expect(register()).resolves.toBeUndefined();
+  });
+});
+
+describe('onRequestError', () => {
+  it('writes one JSON line to stderr without request headers', async () => {
+    vi.stubEnv('NEXT_RUNTIME', 'nodejs');
+    const write = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+
+    await onRequestError(
+      Object.assign(new Error('boom'), { digest: 'abc123' }),
+      { path: '/charts', method: 'GET', headers: { cookie: '__at=secret' } },
+      {
+        routerKind: 'App Router',
+        routePath: '/charts',
+        routeType: 'render',
+        renderSource: 'react-server-components',
+        revalidateReason: undefined,
+      },
+    );
+
+    const line = String(write.mock.calls[0]?.[0]);
+
+    expect(JSON.parse(line)).toMatchObject({ level: 'error', message: 'boom', digest: 'abc123', path: '/charts' });
+    expect(line).not.toContain('secret');
+    write.mockRestore();
   });
 });

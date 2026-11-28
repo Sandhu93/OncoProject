@@ -22,19 +22,10 @@ export async function register() {
  * To use Sentry (or similar), call its capture function here, e.g. `Sentry.captureRequestError(...)`.
  * Until then errors are logged as one JSON line, which log tools can search and alert on.
  */
-export const onRequestError: Instrumentation.onRequestError = (error, request, context) => {
-  console.error(
-    JSON.stringify({
-      level: 'error',
-      message: error instanceof Error ? error.message : String(error),
-      // Matches the "Reference" shown to the user on the error page.
-      digest: error instanceof Error && 'digest' in error ? error.digest : undefined,
-      stack: error instanceof Error ? error.stack : undefined,
-      method: request.method,
-      path: request.path,
-      routePath: context.routePath,
-      routeType: context.routeType,
-      // Request headers are left out on purpose: they include cookies with access tokens.
-    }),
-  );
+export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
+  if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+
+  const { logRequestError } = await import('./instrumentation-node');
+
+  logRequestError(error, request, context);
 };

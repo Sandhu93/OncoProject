@@ -120,7 +120,7 @@ export default function ReportsView({ report }: { report: Reports }) {
           </Download>
         }
       >
-        <div className="overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label="Report table (scrolls sideways)" className="overflow-x-auto">
           <table aria-labelledby="waiting-title" className="w-full min-w-[48rem] text-sm">
             <thead className="border-b border-line">
               <tr>
@@ -184,7 +184,7 @@ export default function ReportsView({ report }: { report: Reports }) {
         {report.stalled.length === 0 ? (
           <Empty>No chart is stalled.</Empty>
         ) : (
-          <div className="overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label="Report table (scrolls sideways)" className="overflow-x-auto">
             <table aria-labelledby="stalled-title" className="w-full min-w-[48rem] text-sm">
               <thead className="border-b border-line">
                 <tr>
@@ -265,7 +265,7 @@ export default function ReportsView({ report }: { report: Reports }) {
                 </div>
               ))}
             </dl>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Report table (scrolls sideways)" className="overflow-x-auto">
               <table aria-labelledby="treatment-title" className="w-full min-w-[40rem] text-sm">
                 <thead className="border-b border-line">
                   <tr>

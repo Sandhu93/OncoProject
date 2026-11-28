@@ -117,7 +117,7 @@ export default function AuditView({ list }: { list: AuditList }) {
             {hasValues && (
               <details className="mt-1">
                 <summary className="cursor-pointer text-sm underline underline-offset-4">Values</summary>
-                <pre className="mt-2 overflow-x-auto rounded bg-background p-3 text-xs">
+                <pre tabIndex={0} className="mt-2 overflow-x-auto rounded bg-background p-3 text-xs">
                   {JSON.stringify({ before: entry.before ?? null, after: entry.after ?? null }, null, 2)}
                 </pre>
               </details>

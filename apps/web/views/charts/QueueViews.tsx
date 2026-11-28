@@ -56,7 +56,12 @@ export function NeedsYouList({ items }: { items: readonly QueueItem[] }) {
 /** Charts waiting on someone else. */
 export function ElsewhereList({ items }: { items: readonly QueueItem[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Charts table (scrolls sideways)"
+      className="overflow-x-auto rounded-xl border border-line bg-surface px-4"
+    >
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">Charts waiting on other people</caption>
         <thead>
@@ -123,7 +128,12 @@ export function KpiTiles({
 /** Every open chart with a bar showing how far along it is. */
 export function OverviewTable({ items }: { items: readonly QueueItem[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Charts table (scrolls sideways)"
+      className="overflow-x-auto rounded-xl border border-line bg-surface px-4"
+    >
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">Open charts, furthest along first</caption>
         <thead>

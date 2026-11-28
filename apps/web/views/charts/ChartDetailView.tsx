@@ -194,7 +194,7 @@ export default function ChartDetailView({
         <h2 id="history" className="text-lg font-semibold">
           History
         </h2>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label="History table (scrolls sideways)" className="overflow-x-auto">
           <table className="w-full min-w-[30rem] border-collapse text-left">
             <caption className="sr-only">Everything that has happened to this chart, oldest first</caption>
             <thead>
