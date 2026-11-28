@@ -39,7 +39,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Sea
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <AutoRefresh />
 
-        <h1 className="text-2xl font-semibold">Overview</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Overview</h1>
 
         <KpiTiles totals={queue.totals} stallDays={queue.stallDays} />
 
@@ -49,7 +49,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Sea
               key={option.value}
               href={option.value === 'all' ? '/overview' : `/overview?filter=${option.value}`}
               aria-current={filter === option.value ? 'page' : undefined}
-              className="rounded-full border border-zinc-300 px-3 py-1 text-sm aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-brand-ink"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-medium aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-brand-ink"
             >
               {option.label} ({counts[option.value]})
             </Link>

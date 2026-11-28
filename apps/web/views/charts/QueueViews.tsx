@@ -57,7 +57,7 @@ export function NeedsYouList({ items }: { items: readonly QueueItem[] }) {
 export function ElsewhereList({ items }: { items: readonly QueueItem[] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
-      <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">Charts waiting on other people</caption>
         <thead>
           <tr className="border-b border-line">
@@ -76,7 +76,10 @@ export function ElsewhereList({ items }: { items: readonly QueueItem[] }) {
           {items.map(item => (
             <tr key={item.rtNumber} className="border-b border-line">
               <th scope="row" className="py-2 pr-4 font-mono font-medium">
-                <Link href={chartHref(item.rtNumber)} className="underline underline-offset-4">
+                <Link
+                  href={chartHref(item.rtNumber)}
+                  className="font-medium text-brand underline-offset-4 hover:underline"
+                >
                   {item.rtNumber}
                 </Link>{' '}
                 <Flags item={item} />
@@ -94,7 +97,7 @@ export function ElsewhereList({ items }: { items: readonly QueueItem[] }) {
 function Tile({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-xl border border-line bg-surface p-4">
-      <p className="text-2xl font-semibold">{value}</p>
+      <p className="text-2xl font-bold leading-tight sm:text-[1.75rem]">{value}</p>
       <p className="text-sm text-muted">{label}</p>
     </div>
   );
@@ -121,7 +124,7 @@ export function KpiTiles({
 export function OverviewTable({ items }: { items: readonly QueueItem[] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
-      <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">Open charts, furthest along first</caption>
         <thead>
           <tr className="border-b border-line">
@@ -144,9 +147,12 @@ export function OverviewTable({ items }: { items: readonly QueueItem[] }) {
         </thead>
         <tbody>
           {items.map(item => (
-            <tr key={item.rtNumber} className="border-b border-zinc-200 align-top dark:border-zinc-800">
+            <tr key={item.rtNumber} className="border-b border-line align-top">
               <th scope="row" className="py-2 pr-4 font-mono font-medium">
-                <Link href={chartHref(item.rtNumber)} className="underline underline-offset-4">
+                <Link
+                  href={chartHref(item.rtNumber)}
+                  className="font-medium text-brand underline-offset-4 hover:underline"
+                >
                   {item.rtNumber}
                 </Link>
                 <div className="mt-1 flex gap-1 font-sans">
@@ -163,8 +169,8 @@ export function OverviewTable({ items }: { items: readonly QueueItem[] }) {
                 />
               </td>
               <td className="py-2 pr-4">{item.waitingOn}</td>
-              <td className="py-2 pr-4">{ageText(item)}</td>
-              <td className="py-2">{item.dateLine ?? '—'}</td>
+              <td className="hidden py-2 pr-4 sm:table-cell">{ageText(item)}</td>
+              <td className="hidden py-2 lg:table-cell">{item.dateLine ?? '—'}</td>
             </tr>
           ))}
         </tbody>

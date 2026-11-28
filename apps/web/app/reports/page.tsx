@@ -41,7 +41,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
     <>
       <AppHeader current="reports" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:p-8">
-        <h1 className="text-2xl font-semibold">Reports</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Reports</h1>
 
         {!allowed ? (
           <NoAccess what="read the reports" />

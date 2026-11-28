@@ -31,7 +31,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Sea
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <AutoRefresh />
 
-        <h1 className="text-2xl font-semibold">Calendar</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Calendar</h1>
         <p className="text-sm text-muted">
           Mould, CT Sim and first treatment, from the dates given on each open chart.
         </p>

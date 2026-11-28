@@ -27,7 +27,7 @@ export default async function NewChartPage() {
         <Link href="/charts" className="text-sm underline underline-offset-4">
           ← All charts
         </Link>
-        <h1 className="text-2xl font-semibold">Issue a chart</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Issue a chart</h1>
 
         {allowed ? (
           <>

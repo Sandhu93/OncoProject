@@ -21,7 +21,7 @@ export default function BackButton() {
     <button
       type="button"
       onClick={goBack}
-      className="rounded-full border border-zinc-300 px-5 py-2 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
+      className="min-h-11 rounded-full border border-line bg-surface px-5 py-2 font-medium transition-colors hover:bg-brand-soft"
     >
       Go back
     </button>

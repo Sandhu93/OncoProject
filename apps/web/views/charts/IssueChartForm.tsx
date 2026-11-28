@@ -43,10 +43,10 @@ function Field({ name, label, hint, defaultValue, errors, inputMode, required, m
         defaultValue={defaultValue}
         aria-invalid={errors ? true : undefined}
         aria-describedby={describedBy}
-        className="min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600"
+        className="min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger"
       />
       {errors && (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-danger">
           {errors[0]}
         </p>
       )}
@@ -63,7 +63,7 @@ export default function IssueChartForm() {
   return (
     <form action={formAction} className="flex w-full max-w-lg flex-col gap-5" noValidate>
       {state.message && (
-        <p role="alert" className="rounded-md border border-red-300 p-3 text-sm text-red-700 dark:text-red-300">
+        <p role="alert" className="rounded-xl border border-danger bg-danger-soft p-4 text-sm text-danger">
           {state.message}
         </p>
       )}
@@ -104,7 +104,7 @@ export default function IssueChartForm() {
           <option value="ROUTINE">Routine</option>
           <option value="URGENT">Urgent</option>
         </select>
-        {fieldErrors.priority && <p className="text-sm text-red-600">{fieldErrors.priority[0]}</p>}
+        {fieldErrors.priority && <p className="text-sm text-danger">{fieldErrors.priority[0]}</p>}
       </div>
 
       <Field

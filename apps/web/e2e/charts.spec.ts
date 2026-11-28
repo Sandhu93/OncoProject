@@ -740,6 +740,7 @@ test.describe('WEB-090 staff, workflow and audit', () => {
     await expect(trail.getByRole('listitem')).toHaveCount(4);
     await expect(trail.getByRole('listitem').first()).toContainText('Staff created');
 
+    await page.getByText('Filter the trail').click();
     await page.getByRole('main').getByLabel('RT number').fill('seed-002');
     await page.getByRole('button', { name: 'Search' }).click();
 

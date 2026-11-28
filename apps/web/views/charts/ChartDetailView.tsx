@@ -122,7 +122,7 @@ export default function ChartDetailView({
             affects.
           </p>
           {chart.controls.map(control => (
-            <details key={control.action} className="rounded-md border border-zinc-300 p-3 dark:border-zinc-700">
+            <details key={control.action} className="rounded-xl border border-line bg-surface p-3">
               <summary className="flex min-h-11 cursor-pointer items-center font-medium">{control.label}</summary>
               <div className="mt-3">
                 <ActionForm rtNumber={chart.rtNumber} version={chart.version} action={control} />
@@ -174,11 +174,7 @@ export default function ChartDetailView({
         ) : (
           <ol aria-label="Comments, oldest first" className="flex flex-col gap-3">
             {chart.comments.map(comment => (
-              <li
-                key={comment.id}
-                className="rounded-md border border-zinc-200 p-3 dark:border-zinc-800"
-                data-kind={comment.kind}
-              >
+              <li key={comment.id} className="rounded-xl border border-line bg-surface p-3" data-kind={comment.kind}>
                 <p className="text-sm text-muted">
                   <span className="font-medium text-foreground">{comment.authorName}</span> (
                   {comment.authorRoles.map(role => ROLE_LABELS[role]).join(', ')}) · {formatDateTime(comment.createdAt)}{' '}
@@ -202,7 +198,7 @@ export default function ChartDetailView({
           <table className="w-full min-w-[30rem] border-collapse text-left">
             <caption className="sr-only">Everything that has happened to this chart, oldest first</caption>
             <thead>
-              <tr className="border-b border-zinc-300 text-sm dark:border-zinc-700">
+              <tr className="border-b border-line text-sm">
                 <th scope="col" className="py-2 pr-4 font-medium">
                   When
                 </th>

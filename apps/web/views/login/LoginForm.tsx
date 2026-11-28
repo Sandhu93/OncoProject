@@ -36,10 +36,10 @@ function Field({ name, label, type, autoComplete, defaultValue, errors }: FieldP
         defaultValue={defaultValue}
         aria-invalid={errors ? true : undefined}
         aria-describedby={errors ? errorId : undefined}
-        className="min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600"
+        className="min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger"
       />
       {errors && (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-danger">
           {errors[0]}
         </p>
       )}
@@ -52,10 +52,10 @@ export default function LoginForm({ redirect }: LoginFormProps) {
 
   return (
     <form action={formAction} className="flex w-full max-w-sm flex-col gap-4" noValidate>
-      <h1 className="text-2xl font-semibold">Log in to OncoTrack</h1>
+      <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Log in to OncoTrack</h1>
 
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.message}
         </p>
       )}

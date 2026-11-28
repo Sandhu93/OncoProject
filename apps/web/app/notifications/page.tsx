@@ -52,7 +52,7 @@ export default async function NotificationsPage() {
         <AutoRefresh />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold">Inbox</h1>
+          <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Inbox</h1>
           {inbox.unread > 0 && (
             <form action={markAllRead}>
               <button type="submit" className="font-medium underline underline-offset-4">
@@ -73,9 +73,7 @@ export default async function NotificationsPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="text-sm font-semibold">{KIND_LABELS[item.kind] ?? item.kind}</span>
                   {!item.readAt && (
-                    <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-900 dark:bg-red-950 dark:text-red-200">
-                      New
-                    </span>
+                    <span className="rounded bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">New</span>
                   )}
                   <span className="ml-auto text-sm text-muted">{when(item.createdAt)}</span>
                 </div>
@@ -89,7 +87,7 @@ export default async function NotificationsPage() {
                   {!item.readAt && (
                     <form action={markRead}>
                       <input type="hidden" name="id" value={item.id} />
-                      <button type="submit" className="underline underline-offset-4">
+                      <button type="submit" className="font-medium text-brand underline-offset-4 hover:underline">
                         Mark as read
                       </button>
                     </form>

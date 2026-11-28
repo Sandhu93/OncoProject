@@ -132,15 +132,17 @@ describe('SaturdayView', () => {
 
     expect(screen.getByText(/3 updates are still to come/)).toBeVisible();
 
-    const rowA = screen.getByRole('row', { name: /RT-A/ });
+    const card = (rt: string) => screen.getByRole('link', { name: rt }).closest('li') as HTMLElement;
 
-    expect(
-      within(rowA)
-        .getAllByRole('cell')
-        .map(cell => cell.textContent),
-    ).toEqual(['4 of 25', 'Posted', 'Not yet', 'Yours to post']);
-    expect(screen.getByRole('row', { name: /RT-C/ })).not.toHaveTextContent('Not yet');
-    expect(screen.getByRole('row', { name: /RT-B/ })).not.toHaveTextContent('Posted');
+    expect(card('RT-A')).toHaveTextContent('Sessions 4 of 25');
+    expect(card('RT-A')).toHaveTextContent('Junior resident: Posted');
+    expect(card('RT-A')).toHaveTextContent('Radiographer: Not yet');
+    expect(within(card('RT-A')).getByRole('link', { name: 'Post the update on RT-A' })).toHaveTextContent(
+      'Yours to post',
+    );
+    expect(card('RT-C')).not.toHaveTextContent('Not yet');
+    expect(card('RT-B')).not.toHaveTextContent('Posted');
+    expect(card('RT-B')).not.toHaveTextContent('Yours to post');
   });
 
   it('says so when every update is in, and lists charts owed final updates', () => {

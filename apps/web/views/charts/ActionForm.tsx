@@ -13,7 +13,7 @@ interface ActionFormProps {
   action: AvailableAction;
 }
 
-const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600';
+const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger';
 
 /** One field of a step, drawn from the API's description of it. Its hint and error are linked for screen readers. */
 function Field({
@@ -112,7 +112,7 @@ function Field({
       )}
       {control}
       {errors && (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-danger">
           {errors[0]}
         </p>
       )}
@@ -137,7 +137,7 @@ export default function ActionForm({ rtNumber, version, action }: ActionFormProp
       {action.checks.length > 0 && (
         <ul
           aria-label="Before you start"
-          className="flex flex-col gap-1 rounded-md border border-zinc-300 p-3 text-sm dark:border-zinc-700"
+          className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-3 text-sm"
         >
           {action.checks.map(check => (
             <li key={check.label}>
@@ -148,7 +148,7 @@ export default function ActionForm({ rtNumber, version, action }: ActionFormProp
       )}
 
       {state.message && (
-        <p role="alert" className="rounded-md border border-red-300 p-3 text-sm text-red-700 dark:text-red-300">
+        <p role="alert" className="rounded-xl border border-danger bg-danger-soft p-4 text-sm text-danger">
           {state.message}
         </p>
       )}

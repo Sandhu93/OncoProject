@@ -8,7 +8,7 @@ import { ROLE_LABELS } from '@/utils/labels';
 
 import { type CommentState, postComment } from '@/app/charts/[rtNumber]/comment-actions';
 
-const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600';
+const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger';
 
 /** Write a comment on the chart, optionally for one role, who is then told. */
 export default function CommentForm({ rtNumber }: { rtNumber: string }) {
@@ -45,7 +45,7 @@ export default function CommentForm({ rtNumber }: { rtNumber: string }) {
           className={INPUT}
         />
         {bodyErrors && (
-          <p id="comment-body-error" className="text-sm text-red-600">
+          <p id="comment-body-error" className="text-sm text-danger">
             {bodyErrors[0]}
           </p>
         )}
@@ -77,12 +77,12 @@ export default function CommentForm({ rtNumber }: { rtNumber: string }) {
       </div>
 
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.message}
         </p>
       )}
       {state.posted && (
-        <p role="status" className="text-sm text-green-700 dark:text-green-400">
+        <p role="status" className="text-sm font-medium text-ok">
           Comment added.
         </p>
       )}

@@ -24,25 +24,19 @@ export default function StaffView({
 
       <ul aria-label="Staff" className="flex flex-col gap-3">
         {members.map(member => (
-          <li key={member.id} className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
+          <li key={member.id} className="rounded-xl border border-line bg-surface p-4">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h2 className="text-base font-semibold">{member.fullName}</h2>
               <span className="text-sm text-muted">{member.username}</span>
               {member.id === youId && <span className="text-sm">(you)</span>}
               {member.identityProvider === 'DIRECTORY' && (
-                <span className="rounded bg-zinc-200 px-2 py-0.5 text-xs font-semibold dark:bg-zinc-800">
-                  Directory
-                </span>
+                <span className="rounded bg-line px-2 py-0.5 text-xs font-semibold">Directory</span>
               )}
               {!member.isActive && (
-                <span className="rounded bg-zinc-200 px-2 py-0.5 text-xs font-semibold dark:bg-zinc-800">
-                  Switched off
-                </span>
+                <span className="rounded bg-line px-2 py-0.5 text-xs font-semibold">Switched off</span>
               )}
               {member.isActive && !member.isAvailable && (
-                <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-                  Not available
-                </span>
+                <span className="rounded bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn">Not available</span>
               )}
             </div>
             <p className="mt-1 text-sm">

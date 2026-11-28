@@ -19,7 +19,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
     <html lang="en">
       <body>
         <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-          <h1 className="text-2xl font-semibold">Something went wrong</h1>
+          <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Something went wrong</h1>
           <p>Please try again. If it keeps happening, contact support.</p>
           {digest && <p className="text-sm">Reference: {digest}</p>}
           <button type="button" onClick={retry} className="rounded-full border px-5 py-2 font-medium">

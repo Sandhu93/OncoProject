@@ -26,70 +26,73 @@ export default function SaturdayView({ queue }: { queue: ChartQueue }) {
       </p>
 
       <section aria-labelledby="in-treatment" className="flex flex-col gap-3">
-        <h2 id="in-treatment" className="text-lg font-medium">
+        <h2 id="in-treatment" className="text-lg font-semibold">
           In treatment
         </h2>
         {treating.length === 0 ? (
           <p className="text-sm text-muted">No chart is in treatment.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] border-collapse text-left">
-              <caption className="sr-only">Saturday updates for each chart in treatment</caption>
-              <thead>
-                <tr className="border-b border-zinc-300 text-sm dark:border-zinc-700">
-                  <th scope="col" className="py-2 pr-4 font-medium">
-                    Chart
-                  </th>
-                  <th scope="col" className="py-2 pr-4 font-medium">
-                    Sessions
-                  </th>
-                  {WEEKLY_ROLES.map(role => (
-                    <th key={role} scope="col" className="py-2 pr-4 font-medium">
-                      {ROLE_LABELS[role]}
-                    </th>
-                  ))}
-                  <th scope="col" className="py-2 font-medium">
-                    <span className="sr-only">Yours</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {treating.map(item => (
-                  <tr key={item.rtNumber} className="border-b border-line">
-                    <th scope="row" className="py-2 pr-4 font-normal">
-                      <Link href={chartHref(item.rtNumber)} className="underline underline-offset-4">
-                        {item.rtNumber}
-                      </Link>
-                    </th>
-                    <td className="py-2 pr-4">
-                      {item.sessionsDone ?? 0}
-                      {item.plannedSessions !== null && ` of ${item.plannedSessions}`}
-                    </td>
-                    {WEEKLY_ROLES.map(role => (
-                      <td key={role} className="py-2 pr-4">
-                        {item.weeklyMissing.includes(role) ? 'Not yet' : 'Posted'}
-                      </td>
-                    ))}
-                    <td className="py-2">{item.needsYou && <strong>Yours to post</strong>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul aria-label="Saturday updates for each chart in treatment" className="flex flex-col gap-3">
+            {treating.map(item => (
+              <li
+                key={item.rtNumber}
+                className={`flex flex-col gap-3 rounded-xl border bg-surface p-4 sm:flex-row sm:items-center ${item.needsYou ? 'border-2 border-brand' : 'border-line'}`}
+              >
+                <div className="flex flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <Link
+                    href={chartHref(item.rtNumber)}
+                    className="font-mono text-lg font-bold text-brand underline-offset-4 hover:underline"
+                  >
+                    {item.rtNumber}
+                  </Link>
+                  <span className="text-sm text-muted">
+                    Sessions {item.sessionsDone ?? 0}
+                    {item.plannedSessions !== null && ` of ${item.plannedSessions}`}
+                  </span>
+                </div>
+                <ul aria-label="Who has posted" className="flex flex-wrap gap-2">
+                  {WEEKLY_ROLES.map(role => {
+                    const missing = item.weeklyMissing.includes(role);
+
+                    return (
+                      <li
+                        key={role}
+                        className={`rounded-full px-3 py-1 text-sm ${missing ? 'bg-warn-soft font-semibold text-warn' : 'bg-ok-soft text-ok'}`}
+                      >
+                        {ROLE_LABELS[role]}: {missing ? 'Not yet' : 'Posted'}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {item.needsYou && (
+                  <Link
+                    href={chartHref(item.rtNumber)}
+                    aria-label={`Post the update on ${item.rtNumber}`}
+                    className="inline-flex h-11 items-center justify-center rounded-[10px] bg-brand px-5 text-[15px] font-semibold text-brand-ink hover:opacity-90"
+                  >
+                    Yours to post
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 
       <section aria-labelledby="finishing" className="flex flex-col gap-3">
-        <h2 id="finishing" className="text-lg font-medium">
+        <h2 id="finishing" className="text-lg font-semibold">
           Treatment finished, final updates owed
         </h2>
         {finishing.length === 0 ? (
           <p className="text-sm text-muted">None.</p>
         ) : (
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-2">
             {finishing.map(item => (
-              <li key={item.rtNumber}>
-                <Link href={chartHref(item.rtNumber)} className="underline underline-offset-4">
+              <li key={item.rtNumber} className="rounded-xl border border-line bg-surface p-4">
+                <Link
+                  href={chartHref(item.rtNumber)}
+                  className="font-medium text-brand underline-offset-4 hover:underline"
+                >
                   {item.rtNumber}
                 </Link>{' '}
                 waiting on {item.waitingOn}

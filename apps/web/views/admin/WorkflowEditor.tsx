@@ -8,21 +8,22 @@ import { ROLE_LABELS } from '@/utils/labels';
 
 import { approveDraft, discardDraft, saveDraft, startDraft, type WorkflowFormState } from '@/app/workflow/edit/actions';
 
-const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600';
+const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger';
 const BUTTON =
   'self-start min-h-11 rounded-[10px] bg-brand px-5 py-2 text-brand-ink disabled:opacity-60 hover:opacity-90';
-const SECONDARY = 'self-start rounded-md border border-zinc-400 px-4 py-2 disabled:opacity-60 dark:border-zinc-600';
+const SECONDARY =
+  'min-h-11 self-start rounded-[10px] border border-line bg-surface px-5 py-2 font-medium disabled:opacity-60';
 
 function Messages({ state }: { state: WorkflowFormState }) {
   return (
     <>
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.message}
         </p>
       )}
       {state.done && (
-        <p role="status" className="text-sm text-green-700 dark:text-green-400">
+        <p role="status" className="text-sm font-medium text-ok">
           {state.done}
         </p>
       )}
@@ -79,7 +80,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
             aria-invalid={first('label') ? true : undefined}
             className={INPUT}
           />
-          {first('label') && <p className="text-sm text-red-600">{first('label')}</p>}
+          {first('label') && <p className="text-sm text-danger">{first('label')}</p>}
         </div>
 
         <ol aria-label="Stages" className="flex flex-col gap-4">
@@ -87,7 +88,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
             const steps = draft.steps.filter(step => step.from === stage.code);
 
             return (
-              <li key={stage.code} className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
+              <li key={stage.code} className="rounded-xl border border-line bg-surface p-4">
                 <div className="flex max-w-lg flex-col gap-1">
                   <label htmlFor={`stage-${stage.code}`} className="text-sm font-medium">
                     Stage {stage.position}
@@ -101,7 +102,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
                     className={INPUT}
                   />
                   {errors[`stages.${index}.label`] && (
-                    <p className="text-sm text-red-600">{errors[`stages.${index}.label`]![0]}</p>
+                    <p className="text-sm text-danger">{errors[`stages.${index}.label`]![0]}</p>
                   )}
                 </div>
 
@@ -123,7 +124,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
                       ))}
                     </div>
                     {errors[`stages.${index}.weeklyUpdateRoles`] && (
-                      <p className="text-sm text-red-600">{errors[`stages.${index}.weeklyUpdateRoles`]![0]}</p>
+                      <p className="text-sm text-danger">{errors[`stages.${index}.weeklyUpdateRoles`]![0]}</p>
                     )}
                   </fieldset>
                 )}
@@ -152,7 +153,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
                         ))}
                       </div>
                       {errors[`steps.${stepIndex}.roles`] && (
-                        <p className="text-sm text-red-600">{errors[`steps.${stepIndex}.roles`]![0]}</p>
+                        <p className="text-sm text-danger">{errors[`steps.${stepIndex}.roles`]![0]}</p>
                       )}
                     </fieldset>
                   );
@@ -162,7 +163,7 @@ export default function WorkflowEditor({ draft }: { draft: WorkflowDraft }) {
           })}
         </ol>
 
-        {errors.stages && <p className="text-sm text-red-600">{errors.stages[0]}</p>}
+        {errors.stages && <p className="text-sm text-danger">{errors.stages[0]}</p>}
         <Messages state={saved} />
         <button type="submit" disabled={saving} className={BUTTON}>
           {saving ? 'Saving…' : 'Save changes to the draft'}

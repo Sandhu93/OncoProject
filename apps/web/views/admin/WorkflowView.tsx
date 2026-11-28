@@ -26,7 +26,7 @@ export default function WorkflowView({ workflow }: { workflow: Workflow | null }
 
       <ol aria-label="Stages" className="flex flex-col gap-3">
         {workflow.stages.map(stage => (
-          <li key={stage.code} className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
+          <li key={stage.code} className="rounded-xl border border-line bg-surface p-4">
             <h2 className="text-base font-semibold">
               {stage.position}. {stage.label}
             </h2>

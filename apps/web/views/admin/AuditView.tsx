@@ -25,59 +25,64 @@ const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 t
 
 /** A plain GET form, so a filtered view can be bookmarked or shared. */
 export function AuditFilterForm({ filters, actions }: { filters: AuditFilters; actions: readonly string[] }) {
+  const filtered = Object.values(filters).some(Boolean);
+
   return (
-    <form method="get" action="/audit" role="search" className="flex flex-wrap items-end gap-4">
-      <div className="flex flex-col gap-1">
-        <label htmlFor="rt" className="text-sm font-medium">
-          RT number
-        </label>
-        <input id="rt" name="rt" defaultValue={filters.rt} maxLength={40} autoComplete="off" className={INPUT} />
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="action" className="text-sm font-medium">
-          What happened
-        </label>
-        <select id="action" name="action" defaultValue={filters.action} className={INPUT}>
-          <option value="">Anything</option>
-          {actions.map(action => (
-            <option key={action} value={action}>
-              {actionLabel(action)}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="person" className="text-sm font-medium">
-          Who
-        </label>
-        <input
-          id="person"
-          name="person"
-          defaultValue={filters.person}
-          maxLength={60}
-          autoComplete="off"
-          className={INPUT}
-        />
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="from" className="text-sm font-medium">
-          From
-        </label>
-        <input id="from" name="from" type="date" defaultValue={filters.from} className={INPUT} />
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="to" className="text-sm font-medium">
-          To
-        </label>
-        <input id="to" name="to" type="date" defaultValue={filters.to} className={INPUT} />
-      </div>
-      <button
-        type="submit"
-        className="min-h-11 rounded-[10px] bg-brand px-5 py-2 font-medium text-brand-ink hover:opacity-90"
-      >
-        Search
-      </button>
-    </form>
+    <details open={filtered} className="rounded-xl border border-line bg-surface px-4 py-3 lg:open:border-0">
+      <summary className="min-h-11 cursor-pointer py-2 font-semibold">Filter the trail</summary>
+      <form method="get" action="/audit" role="search" className="mt-3 flex flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="rt" className="text-sm font-medium">
+            RT number
+          </label>
+          <input id="rt" name="rt" defaultValue={filters.rt} maxLength={40} autoComplete="off" className={INPUT} />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="action" className="text-sm font-medium">
+            What happened
+          </label>
+          <select id="action" name="action" defaultValue={filters.action} className={INPUT}>
+            <option value="">Anything</option>
+            {actions.map(action => (
+              <option key={action} value={action}>
+                {actionLabel(action)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="person" className="text-sm font-medium">
+            Who
+          </label>
+          <input
+            id="person"
+            name="person"
+            defaultValue={filters.person}
+            maxLength={60}
+            autoComplete="off"
+            className={INPUT}
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="from" className="text-sm font-medium">
+            From
+          </label>
+          <input id="from" name="from" type="date" defaultValue={filters.from} className={INPUT} />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="to" className="text-sm font-medium">
+            To
+          </label>
+          <input id="to" name="to" type="date" defaultValue={filters.to} className={INPUT} />
+        </div>
+        <button
+          type="submit"
+          className="min-h-11 rounded-[10px] bg-brand px-5 py-2 font-medium text-brand-ink hover:opacity-90"
+        >
+          Search
+        </button>
+      </form>
+    </details>
   );
 }
 
@@ -93,7 +98,7 @@ export default function AuditView({ list }: { list: AuditList }) {
         const hasValues = entry.before != null || entry.after != null;
 
         return (
-          <li key={entry.id} className="rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
+          <li key={entry.id} className="rounded-xl border border-line bg-surface p-3">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-semibold">{actionLabel(entry.action)}</span>
               {entry.rtNumber && (
@@ -112,7 +117,7 @@ export default function AuditView({ list }: { list: AuditList }) {
             {hasValues && (
               <details className="mt-1">
                 <summary className="cursor-pointer text-sm underline underline-offset-4">Values</summary>
-                <pre className="mt-2 overflow-x-auto rounded bg-zinc-100 p-3 text-xs dark:bg-zinc-900">
+                <pre className="mt-2 overflow-x-auto rounded bg-background p-3 text-xs">
                   {JSON.stringify({ before: entry.before ?? null, after: entry.after ?? null }, null, 2)}
                 </pre>
               </details>

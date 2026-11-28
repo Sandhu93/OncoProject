@@ -21,7 +21,7 @@ export default async function StagesPage() {
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <AutoRefresh />
 
-        <h1 className="text-2xl font-semibold">Stages</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Stages</h1>
         <p className="text-sm text-muted">
           Where every open chart is in the workflow. A chart is stalled when it has waited {queue.stallDays} days or
           more.

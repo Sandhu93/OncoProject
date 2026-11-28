@@ -23,7 +23,7 @@ export default async function StaffPage() {
     <>
       <AppHeader current="staff" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-5 sm:p-8">
-        <h1 className="text-2xl font-semibold">Staff</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Staff</h1>
 
         {allowed ? (
           <StaffView members={members} youId={staff.id} directoryEnabled={directoryEnabled} />

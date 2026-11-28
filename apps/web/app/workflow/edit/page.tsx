@@ -24,7 +24,7 @@ export default async function EditWorkflowPage() {
       <AppHeader current="workflow" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-6 px-4 py-5 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-2xl font-semibold">Change the workflow</h1>
+          <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Change the workflow</h1>
           <Link href="/workflow" className="text-sm underline underline-offset-4">
             Back to the workflow
           </Link>

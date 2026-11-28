@@ -59,7 +59,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
     <>
       <AppHeader current="audit" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
-        <h1 className="text-2xl font-semibold">Audit trail</h1>
+        <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Audit trail</h1>
 
         {list ? (
           <>

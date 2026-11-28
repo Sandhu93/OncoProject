@@ -21,12 +21,20 @@ export default function Pagination({ page, pageSize, total, hrefForPage }: Pagin
       </p>
       <div className="flex gap-4">
         {hasPrevious && (
-          <Link href={hrefForPage(page - 1)} rel="prev" className="underline underline-offset-4">
+          <Link
+            href={hrefForPage(page - 1)}
+            rel="prev"
+            className="font-medium text-brand underline-offset-4 hover:underline"
+          >
             Previous
           </Link>
         )}
         {hasNext && (
-          <Link href={hrefForPage(page + 1)} rel="next" className="underline underline-offset-4">
+          <Link
+            href={hrefForPage(page + 1)}
+            rel="next"
+            className="font-medium text-brand underline-offset-4 hover:underline"
+          >
             Next
           </Link>
         )}

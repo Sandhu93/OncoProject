@@ -8,7 +8,7 @@ import { CAPABILITY_LABELS, ROLE_LABELS } from '@/utils/labels';
 
 import { createStaff, deleteStaff, setStaffPassword, type StaffFormState, updateStaff } from '@/app/staff/actions';
 
-const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600';
+const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger';
 const BUTTON =
   'self-start min-h-11 rounded-[10px] bg-brand px-5 py-2 text-brand-ink disabled:opacity-60 hover:opacity-90';
 
@@ -38,7 +38,7 @@ function Checks({
           </label>
         ))}
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </fieldset>
   );
 }
@@ -50,12 +50,12 @@ function Messages({ state }: { state: StaffFormState }) {
   return (
     <>
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.message}
         </p>
       )}
       {state.done && (
-        <p role="status" className="text-sm text-green-700 dark:text-green-400">
+        <p role="status" className="text-sm font-medium text-ok">
           {state.done}
         </p>
       )}
@@ -96,7 +96,7 @@ export function CreateStaffForm({ directoryEnabled }: { directoryEnabled: boolea
           aria-invalid={first(errors, 'fullName') ? true : undefined}
           className={INPUT}
         />
-        {first(errors, 'fullName') && <p className="text-sm text-red-600">{first(errors, 'fullName')}</p>}
+        {first(errors, 'fullName') && <p className="text-sm text-danger">{first(errors, 'fullName')}</p>}
       </div>
 
       <div className="flex flex-col gap-1">
@@ -113,7 +113,7 @@ export function CreateStaffForm({ directoryEnabled }: { directoryEnabled: boolea
           aria-invalid={first(errors, 'username') ? true : undefined}
           className={INPUT}
         />
-        {first(errors, 'username') && <p className="text-sm text-red-600">{first(errors, 'username')}</p>}
+        {first(errors, 'username') && <p className="text-sm text-danger">{first(errors, 'username')}</p>}
       </div>
 
       {directoryEnabled && (
@@ -140,7 +140,7 @@ export function CreateStaffForm({ directoryEnabled }: { directoryEnabled: boolea
             The hospital directory (they use their directory password)
           </label>
           {first(errors, 'identityProvider') && (
-            <p className="text-sm text-red-600">{first(errors, 'identityProvider')}</p>
+            <p className="text-sm text-danger">{first(errors, 'identityProvider')}</p>
           )}
         </fieldset>
       )}
@@ -160,7 +160,7 @@ export function CreateStaffForm({ directoryEnabled }: { directoryEnabled: boolea
             aria-invalid={first(errors, 'password') ? true : undefined}
             className={INPUT}
           />
-          {first(errors, 'password') && <p className="text-sm text-red-600">{first(errors, 'password')}</p>}
+          {first(errors, 'password') && <p className="text-sm text-danger">{first(errors, 'password')}</p>}
         </div>
       )}
 
@@ -214,7 +214,7 @@ export function EditStaffForm({ member, isYou }: { member: StaffMember; isYou: b
           aria-invalid={first(errors, 'fullName') ? true : undefined}
           className={INPUT}
         />
-        {first(errors, 'fullName') && <p className="text-sm text-red-600">{first(errors, 'fullName')}</p>}
+        {first(errors, 'fullName') && <p className="text-sm text-danger">{first(errors, 'fullName')}</p>}
       </div>
 
       <Checks legend="Roles" name="roles" options={ROLE_OPTIONS} chosen={member.roles} error={first(errors, 'roles')} />
@@ -278,7 +278,7 @@ export function PasswordForm({ member }: { member: StaffMember }) {
           aria-invalid={error ? true : undefined}
           className={INPUT}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
       </div>
       <Messages state={state} />
       <button type="submit" disabled={pending} className={BUTTON}>
@@ -296,7 +296,7 @@ export function DeleteStaffForm({ member }: { member: StaffMember }) {
     <form
       action={formAction}
       aria-label={`Delete ${member.fullName}`}
-      className="flex max-w-lg flex-col gap-3 rounded-md border border-red-300 p-3 dark:border-red-900"
+      className="flex max-w-lg flex-col gap-3 rounded-xl border border-danger bg-danger-soft p-4"
     >
       <input type="hidden" name="id" value={member.id} />
       <p className="text-sm">
@@ -307,7 +307,7 @@ export function DeleteStaffForm({ member }: { member: StaffMember }) {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-md border border-red-700 px-4 py-2 text-red-700 disabled:opacity-60 dark:border-red-400 dark:text-red-400"
+        className="min-h-11 self-start rounded-[10px] border border-danger px-5 py-2 font-medium text-danger disabled:opacity-60"
       >
         {pending ? 'Deleting…' : 'Delete this account'}
       </button>

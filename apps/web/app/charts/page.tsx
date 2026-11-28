@@ -53,7 +53,7 @@ export default async function ChartsPage({ searchParams }: { searchParams: Searc
       <AppHeader current="charts" fullName={staff.fullName} roles={staff.roles} capabilities={staff.capabilities} />
       <main id="main" className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-4 py-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold">Charts</h1>
+          <h1 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">Charts</h1>
           {staff.roles.includes('CONSULTANT') && (
             <Link
               href="/charts/new"

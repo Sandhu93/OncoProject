@@ -6,7 +6,7 @@ import { formatDateTime, formatDay } from '@/utils/format';
 
 import { chartHref } from '@/views/charts/ChartTable';
 
-const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-red-600';
+const INPUT = 'min-h-11 rounded-[10px] border border-line bg-surface px-3 py-2 text-base aria-invalid:border-danger';
 const TH = 'px-3 py-2 text-left font-medium';
 const TD = 'px-3 py-2';
 
@@ -41,7 +41,7 @@ export function RangeForm({ from, to, problems }: { from: string; to: string; pr
             aria-invalid={problems?.[name] ? true : undefined}
             className={INPUT}
           />
-          {problems?.[name] && <p className="text-sm text-red-600">{problems[name][0]}</p>}
+          {problems?.[name] && <p className="text-sm text-danger">{problems[name][0]}</p>}
         </div>
       ))}
       <button type="submit" className="mt-6 min-h-11 rounded-[10px] bg-brand px-5 py-2 text-brand-ink hover:opacity-90">
@@ -90,7 +90,7 @@ function Section({
 }
 
 const Empty = ({ children }: { children: string }) => (
-  <p role="status" className="rounded-md border border-zinc-300 p-4 dark:border-zinc-700">
+  <p role="status" className="rounded-xl border border-line bg-surface p-4">
     {children}
   </p>
 );
@@ -155,7 +155,7 @@ export default function ReportsView({ report }: { report: Reports }) {
                 <tr key={row.stage} className="border-b border-line">
                   <th scope="row" className={`${TD} text-left font-normal`}>
                     {row.stageLabel}
-                    {row.phase && <span className="block text-xs text-zinc-500">{row.phase}</span>}
+                    {row.phase && <span className="block text-xs text-muted">{row.phase}</span>}
                   </th>
                   <td className={TD}>{row.finished}</td>
                   <td className={TD}>{days(row.medianDays)}</td>
@@ -206,11 +206,14 @@ export default function ReportsView({ report }: { report: Reports }) {
                 {report.stalled.map(row => (
                   <tr key={row.rtNumber} className="border-b border-line">
                     <th scope="row" className={`${TD} text-left font-medium`}>
-                      <Link href={chartHref(row.rtNumber)} className="underline underline-offset-4">
+                      <Link
+                        href={chartHref(row.rtNumber)}
+                        className="font-medium text-brand underline-offset-4 hover:underline"
+                      >
                         {row.rtNumber}
                       </Link>
                       {row.priority === 'URGENT' && (
-                        <span className="ml-2 text-xs font-semibold text-red-700">Urgent</span>
+                        <span className="ml-2 text-xs font-semibold text-danger">Urgent</span>
                       )}
                     </th>
                     <td className={TD}>{row.stageLabel}</td>
@@ -256,7 +259,7 @@ export default function ReportsView({ report }: { report: Reports }) {
                   ],
                 ] as const
               ).map(([label, value]) => (
-                <div key={label} className="rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
+                <div key={label} className="rounded-xl border border-line bg-surface p-3">
                   <dt className="text-muted">{label}</dt>
                   <dd className="text-xl font-semibold">{value}</dd>
                 </div>
@@ -290,7 +293,10 @@ export default function ReportsView({ report }: { report: Reports }) {
                   {items.map(row => (
                     <tr key={row.rtNumber} className="border-b border-line">
                       <th scope="row" className={`${TD} text-left font-medium`}>
-                        <Link href={chartHref(row.rtNumber)} className="underline underline-offset-4">
+                        <Link
+                          href={chartHref(row.rtNumber)}
+                          className="font-medium text-brand underline-offset-4 hover:underline"
+                        >
                           {row.rtNumber}
                         </Link>
                       </th>

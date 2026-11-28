@@ -11,11 +11,11 @@ export const chartHref = (rtNumber: string) => `/charts/${encodeURIComponent(rtN
 
 export default function ChartTable({ charts }: { charts: readonly ChartSummary[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[34rem] border-collapse text-left">
+    <div className="overflow-x-auto rounded-xl border border-line bg-surface px-4">
+      <table className="w-full border-collapse text-left">
         <caption className="sr-only">Charts, urgent first, then the longest wait in the current stage</caption>
         <thead>
-          <tr className="border-b border-zinc-300 text-sm dark:border-zinc-700">
+          <tr className="border-b border-line text-sm">
             <th scope="col" className="py-2 pr-4 font-medium">
               RT number
             </th>
@@ -37,7 +37,10 @@ export default function ChartTable({ charts }: { charts: readonly ChartSummary[]
           {charts.map(chart => (
             <tr key={chart.id} className="border-b border-line">
               <th scope="row" className="py-2 pr-4 font-mono font-medium">
-                <Link href={chartHref(chart.rtNumber)} className="underline underline-offset-4">
+                <Link
+                  href={chartHref(chart.rtNumber)}
+                  className="font-medium text-brand underline-offset-4 hover:underline"
+                >
                   {chart.rtNumber}
                 </Link>
               </th>
@@ -53,7 +56,7 @@ export default function ChartTable({ charts }: { charts: readonly ChartSummary[]
               <td className="py-2 pr-4">
                 <PriorityBadge priority={chart.priority} />
               </td>
-              <td className="py-2">{chart.plannedSessions ?? '—'}</td>
+              <td className="hidden py-2 sm:table-cell">{chart.plannedSessions ?? '—'}</td>
             </tr>
           ))}
         </tbody>
